@@ -1,9 +1,9 @@
-html {
+html{
     scroll-behavior: smooth;
-    background-image: url('fond_login.jpeg');
-    background-size: cover;
+    
 }
 body{
+    background: linear-gradient(to bottom right, #eeed9d 0%, #aa59ca 100%);
     margin: 0;
     color: #222;
     font-size: 18px;
@@ -12,6 +12,9 @@ body{
     justify-content: center;
     align-items: center;
     margin-top: 100px;
+    min-height: 100vh;
+    margin-top: 0;
+    box-sizing: border-box;
 }
 button {
  width: 9em;
@@ -35,7 +38,7 @@ button::before {
  position: absolute;
  top: 0;
  left: 0;
- background-image: linear-gradient(to left, #0fd850 0%, #f9f047 100%);
+ background-image: linear-gradient(to left, #ff6161 0%, #ec0202 100%);
  transition: .5s ease;
  display: block;
  z-index: -1;
