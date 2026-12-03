@@ -1,0 +1,9 @@
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo-headers{
+    max-width: 5%;
+    object-fit: contain;
+}
