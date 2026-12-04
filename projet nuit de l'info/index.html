@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop-Up Breaker — Musée Homme</title>
+<link rel="shortcut icon" type="image/x-icon" href="../verity.ico">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Musée Homme</h1>
+  <nav class="menu" aria-label="Périodes du musée">
+    <a href="index.html">2006—2016</a>
+    <a href="../manche/index.html">2017—2026</a>
+    <a href="../index4.html">2027—2030</a>
+    <a href="../index5.html">2031—2035</a>
+    <a href="../index6.html">2036—2046</a>
+  </nav>
+  <a href="../index.html"><img src="../verity.png" alt="Logo Verity" class="logo-headers"></a>
+</header>
+<canvas id="gameCanvas"></canvas>
+
+<main id="board"></main>
+
+<div id="start" hidden>
+  <h2 id="gateTitle"></h2>
+  <p id="gateGoal"></p>
+  <p id="clicksLeft"></p>
+  <canvas id="crackCanvas"></canvas>
+</div>
+
+<div id="screen" hidden>
+  <h2 id="screenTitle"></h2>
+  <p id="screenText"></p>
+  <button id="screenBtn" type="button"></button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

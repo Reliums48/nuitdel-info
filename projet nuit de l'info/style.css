@@ -1,0 +1,157 @@
+:root {
+  --bg: #12131f;
+  --panel: #1d1f33;
+  --text: #e9ebff;
+  --muted: #8a8fb8;
+  --border: #343862;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(circle at 50% 0%, #23264a 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body > header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  flex: none;
+  background: rgba(255, 241, 235, 0.92);
+}
+
+/* ---------- Zone de jeu (plein écran, les popups y sont posées au hasard) ---------- */
+#board {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* seules les popups reçoivent les clics */
+}
+
+/* ---------- La popup (brique) : fenêtre à l'ancienne ---------- */
+.popup {
+  position: absolute;
+  height: 124px;
+  padding: 3px;
+  background: #c0c0c0;
+  color: #000;
+  font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;   /* relief */
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .45);
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  animation: appear .35s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  flex: none;
+  padding: 0 3px 0 5px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #fff));
+  gap: 6px;
+}
+.bar .title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .x, .btn {
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+}
+.bar .x {
+  width: 17px; height: 16px;
+  display: grid; place-items: center;
+  font-size: .62rem; line-height: 1;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 7px 7px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: .76rem;
+}
+.btn {
+  align-self: center;
+  font-size: .72rem;
+  padding: 2px 14px;
+}
+
+.popup.shake { animation: shake .22s; }
+.popup.break { pointer-events: none; }
+
+@keyframes appear {
+  from { transform: scale(0) rotate(-8deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes shake {
+  25% { transform: translateX(-4px) rotate(-1.5deg); }
+  75% { transform: translateX(4px) rotate(1.5deg); }
+}
+
+
+#gameCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Écrans « niveau suivant » et « game over » ---------- */
+#screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  text-align: center;
+  background: #08090f;
+}
+#screen[hidden] { display: none; }
+#screen h2 { margin: 0; font-size: clamp(2.4rem, 10vw, 5rem); color: #ff6b81; }
+#screen p { margin: 0; color: var(--muted); }
+#screen button {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff6b81;
+  color: #101226;
+  cursor: pointer;
+}
+
+
+/* ---------- Écran de départ (même style que les autres écrans) ---------- */
+#start {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 16px; text-align: center; background: #08090f;
+  cursor: crosshair; touch-action: manipulation;
+}
+#start[hidden] { display: none; }
+#start h2 { margin: 0; font-size: clamp(2.2rem, 9vw, 4.5rem); color: #ff6b81; }
+#start p { margin: 0; color: var(--muted); }
+#start.shake { animation: shake .22s; }
+#crackCanvas { position: absolute; inset: 0; pointer-events: none; }
