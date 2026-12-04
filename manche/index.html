@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071426">
+    <title>Shuttle Adventure | Eurotunnel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="quiz-voyage.css">
+    <link rel="stylesheet" href="traversee.css">
+</head>
+
+<body class="light-mode">
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="logo">
+            🚄 <span>SHUTTLE <strong>ADVENTURE</strong></span>
+        </div>
+
+        <nav>
+            <a href="#accueil" data-i18n="nav_home">Accueil</a>
+            <a href="#traversee" data-i18n="nav_journey">Traversée</a>
+            <a href="#activites" data-i18n="nav_activities">Activités</a>
+        </nav>
+
+        <div class="connection">
+            <span class="dot"></span>
+            <span data-i18n="connected">Connecté</span>
+        </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <main>
+
+        <section class="hero" id="accueil">
+            <div class="hero-content">
+                <span class="tag" data-i18n="hero_tag">🌍 VOTRE VOYAGE COMMENCE ICI</span>
+
+                <h1 data-i18n-html="hero_title">
+                    35 minutes.<br>
+                    <span>Une aventure.</span>
+                </h1>
+
+                <p data-i18n="hero_text">
+                    Bienvenue à bord du Shuttle !
+                    Découvrez une nouvelle façon de vivre
+                    votre traversée sous la Manche.
+                </p>
+
+                <a href="#traversee" class="btn-primary" data-i18n="hero_btn">
+                    Commencer la traversée →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="circle">
+                    🚄
+                </div>
+                <span class="country" data-i18n="country_fr">🇫🇷 FRANCE</span>
+                <span class="country" data-i18n="country_uk">🇬🇧 ROYAUME-UNI</span>
+            </div>
+        </section>
+
+        <!-- TRAVERSEE -->
+        <section class="journey" id="traversee">
+
+            <div class="section-title">
+                <span class="tag" data-i18n="journey_tag">🚇 EN DIRECT DU TUNNEL</span>
+                <h2 data-i18n="journey_title">Votre traversée</h2>
+                <p data-i18n="journey_sub">Profitez du voyage, nous nous occupons du reste.</p>
+            </div>
+
+            <div class="journey-card">
+
+                <div class="journey-top">
+                    <div>
+                        <span class="small-label" data-i18n="departure_label">DÉPART</span>
+                        <h3 data-i18n="from_country">🇫🇷 France</h3>
+                    </div>
+
+                    <div class="train-icon">🚄</div>
+
+                    <div>
+                        <span class="small-label" data-i18n="arrival_label">ARRIVÉE</span>
+                        <h3 data-i18n="to_country">🇬🇧 Angleterre</h3>
+                    </div>
+                </div>
+
+                <div class="progress-info">
+                    <span data-i18n="progress_label">Progression du voyage</span>
+                    <strong>0 / 35 min</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+
+                <div class="journey-bottom">
+                    <span data-i18n="bottom_departure">Départ</span>
+                    <span data-i18n="bottom_arrival">Arrivée dans 35 minutes</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EVENEMENTS -->
+        <section class="events">
+
+            <div class="section-title">
+                <span class="tag" data-i18n="events_tag">⚡ ÉVÉNEMENTS</span>
+                <h2 data-i18n="events_title">La vie sous la Manche</h2>
+                <p data-i18n="events_sub">Le voyage peut réserver quelques surprises !</p>
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card">
+                    <div class="event-icon">🌊</div>
+                    <h3 data-i18n="event1_title">Remous sous la Manche</h3>
+                    <p data-i18n="event1_text">Le train tremble légèrement. Tout va bien !</p>
+                    <span class="event-status" id="shake-toggle" data-i18n="event1_status">Événement spécial</span>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-icon">🌑</div>
+                    <h3 id="theme-titre">Passage dans le tunnel</h3>
+                    <p id="theme-txt">Les lumières s'éteignent. Bienvenue dans l'obscurité.</p>
+                    <span class="event-status" id="theme-toggle">Mode sombre</span>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-icon" id="lang-icon">🇬🇧</div>
+                    <h3 id="lang-titre">Contrôle britannique</h3>
+                    <p id="lang-txt">Welcome to the United Kingdom!</p>
+                    <span class="event-status" id="lang-toggle">English mode</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ACTIVITES -->
+        <section class="activities" id="activites">
+
+            <div class="section-title">
+                <span class="tag" data-i18n="act_tag">🎲 PAUSE EN FAMILLE</span>
+                <h2 data-i18n="act_title">On ne s'ennuie pas à bord !</h2>
+                <p data-i18n="act_sub">Des activités accessibles même sans Internet.</p>
+            </div>
+
+            <div class="activity-grid">
+
+                <article class="activity-card">
+                    <div class="activity-image">🧠</div>
+                    <h3 data-i18n="act1_title">Quiz du voyage</h3>
+                    <p data-i18n="act1_text">Testez vos connaissances sur la France et l'Angleterre.</p>
+                    <button data-i18n="act1_btn">Jouer au quiz →</button>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-image">🇬🇧</div>
+                    <h3 data-i18n="act3_title">Défi bilingue</h3>
+                    <p data-i18n="act3_text">Apprenez quelques mots anglais en vous amusant.</p>
+                    <button data-i18n="act3_btn">Découvrir →</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- MODE HORS LIGNE -->
+        <section class="offline">
+            <div class="offline-icon">📡</div>
+
+            <div>
+                <h2 data-i18n="offline_title">Pas de réseau ? Aucun problème !</h2>
+                <p data-i18n="offline_text">
+                    Vos activités et les fonctionnalités essentielles
+                    restent accessibles pendant toute la traversée.
+                </p>
+            </div>
+
+            <span class="offline-badge" data-i18n="offline_badge">MODE HORS LIGNE</span>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo">🚄 SHUTTLE ADVENTURE</div>
+        <p data-i18n="footer_text">Une traversée plus amusante avec Eurotunnel.</p>
+        <small data-i18n="footer_small">Projet étudiant - La Nuit de l'Info 2026</small>
+    </footer>
+
+<script src="script.js"></script>
+<script src="quiz.js"></script>
+<script src="quiz-voyage.js"></script>
+<script src="traversee.js"></script>
+</body>
+</html>

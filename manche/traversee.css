@@ -1,0 +1,184 @@
+/* TRAVERSÉE INTERACTIVE - à charger après style.css */
+.tr-track {
+    position: relative;
+    height: 40px;
+}
+
+.tr-train {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    transform: translateX(-50%);
+    font-size: 30px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.tr-train span {
+    display: block;
+}
+
+.tr-train.moving span {
+    animation: tr-bob 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes tr-bob {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-3px); }
+}
+
+.tr-markers {
+    position: relative;
+    height: 34px;
+    margin-top: 10px;
+}
+
+.tr-marker {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #3da9e8;
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.tr-marker.reached {
+    opacity: 1;
+    background: #168bd055;
+}
+
+.tr-marker:hover {
+    transform: translateX(-50%) scale(1.15);
+}
+
+.tr-ui {
+    margin-top: 20px;
+}
+
+.tr-slider {
+    width: 100%;
+    accent-color: #38b5f5;
+    cursor: pointer;
+}
+
+.tr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.tr-btn {
+    font: inherit;
+    font-size: 13px;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #3da9e8;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.tr-btn:hover {
+    background: #168bd033;
+}
+
+.tr-btn:focus-visible,
+.tr-marker:focus-visible,
+.tr-slider:focus-visible {
+    outline: 3px solid #f5b942;
+}
+
+.tr-btn.tr-primary {
+    background: #168bd0;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.tr-btn.tr-primary:hover {
+    background: #35a9ed;
+}
+
+.tr-speeds {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.tr-speed-label {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.tr-speed {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.tr-speed[aria-pressed="true"] {
+    background: #168bd0;
+    border-color: #168bd0;
+    color: #ffffff;
+}
+
+.tr-stage {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 16px 18px;
+    text-align: left;
+    background: #168bd01f;
+    border: 1px solid #254361;
+    border-radius: 12px;
+}
+
+.tr-stage-icon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.tr-stage h4 {
+    margin-bottom: 4px;
+    font-size: 16px;
+}
+
+.tr-stage p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+body.light-mode .tr-stage {
+    border-color: #dce5ef;
+}
+
+@media (max-width: 600px) {
+    .tr-speeds {
+        margin-left: 0;
+    }
+
+    .tr-stage {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tr-train.moving span {
+        animation: none;
+    }
+}

@@ -1,0 +1,546 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #071426;
+    color: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b1c32;
+    border-bottom: 1px solid #1d3450;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo strong {
+    color: #48b5ed;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #aabbd0;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #48b5ed;
+}
+
+.connection {
+    font-size: 13px;
+    color: #8bd9a7;
+}
+
+.dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    background: #54d68b;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* HERO */
+.hero {
+    min-height: 520px;
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 80% 50%, #123d65, transparent 40%),
+        #071426;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    display: inline-block;
+    color: #55c5ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #48b5ed;
+}
+
+.hero p {
+    color: #aabbd0;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 16px 25px;
+    border-radius: 8px;
+    background: #168bd0;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #35a9ed;
+    transform: translateY(-3px);
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.circle {
+    height: 230px;
+    width: 230px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #155a91, #0d2947);
+    border: 2px solid #3da9e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 95px;
+    box-shadow: 0 0 60px #168bd055;
+}
+
+.country {
+    font-size: 13px;
+    color: #aabbd0;
+}
+
+/* SECTIONS */
+section:not(.hero) {
+    padding: 75px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #91a5bd;
+}
+
+/* JOURNEY */
+.journey-card {
+    max-width: 850px;
+    margin: auto;
+    background: #10243d;
+    border: 1px solid #254361;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.journey-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.journey-top h3 {
+    margin-top: 10px;
+}
+
+.small-label {
+    font-size: 11px;
+    color: #7893af;
+    letter-spacing: 2px;
+}
+
+.train-icon {
+    font-size: 45px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #263d57;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #38b5f5;
+    border-radius: 20px;
+}
+
+.journey-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    color: #8199b3;
+    font-size: 12px;
+}
+
+/* EVENTS */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.event-card {
+    background: #10243d;
+    padding: 25px;
+    border: 1px solid #254361;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    border-color: #3ba9ed;
+}
+
+.event-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.event-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.event-card p {
+    color: #91a5bd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.event-status {
+    color: #50baf2;
+    font-size: 11px;
+}
+
+/* ACTIVITIES */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.activity-card {
+    background: #10243d;
+    border-radius: 15px;
+    border: 1px solid #254361;
+    padding: 25px;
+}
+
+.activity-image {
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #173858;
+    border-radius: 10px;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.activity-card h3 {
+    margin-bottom: 12px;
+}
+
+.activity-card p {
+    color: #91a5bd;
+    line-height: 1.6;
+    font-size: 13px;
+    min-height: 45px;
+}
+
+.activity-card button {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #168bd0;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+}
+
+/* OFFLINE */
+.offline {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #102e37;
+    border: 1px solid #286453;
+    border-radius: 15px;
+    margin: 0 10% 70px;
+    padding: 30px !important;
+}
+
+.offline-icon {
+    font-size: 45px;
+}
+
+.offline h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.offline p {
+    color: #a6c8c0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.offline-badge {
+    margin-left: auto;
+    color: #73e5aa;
+    border: 1px solid #3d9970;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* FOOTER */
+footer {
+    background: #050e1b;
+    padding: 40px;
+    text-align: center;
+    color: #8ba1b9;
+}
+
+footer p {
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+footer small {
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .circle {
+        width: 170px;
+        height: 170px;
+        font-size: 70px;
+    }
+
+    section:not(.hero) {
+        padding: 55px 6%;
+    }
+
+    .event-grid,
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offline {
+        margin: 0 6% 45px;
+        flex-wrap: wrap;
+    }
+
+    .offline-badge {
+        margin-left: 0;
+    }
+
+    .journey-card {
+        padding: 20px;
+    }
+
+    .journey-top h3 {
+        font-size: 14px;
+    }
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f2f6fb;
+    color: #10243d;
+}
+
+body.light-mode .navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #dce5ef;
+}
+
+body.light-mode nav a {
+    color: #40546b;
+}
+
+body.light-mode .hero {
+    background:
+        radial-gradient(circle at 80% 50%, #d4ecff, transparent 40%),
+        #f2f6fb;
+}
+
+body.light-mode .hero p,
+body.light-mode .section-title p {
+    color: #53677e;
+}
+
+body.light-mode .journey-card,
+body.light-mode .event-card,
+body.light-mode .activity-card {
+    background: #ffffff;
+    border-color: #dce5ef;
+}
+
+body.light-mode .event-card p,
+body.light-mode .activity-card p {
+    color: #53677e;
+}
+
+body.light-mode .activity-image {
+    background: #e2effa;
+}
+
+body.light-mode .progress-bar {
+    background: #dce5ef;
+}
+
+body.light-mode .offline {
+    background: #e3f5ed;
+    border-color: #b6dfcb;
+}
+
+body.light-mode .offline p {
+    color: #426b58;
+}
+
+body.light-mode footer {
+    background: #e4ebf3;
+    color: #40546b;
+}
+
+body.light-mode .journey-bottom {
+    color: #53677e;
+}
+
+body.light-mode .small-label {
+    color: #60758c;
+}
+
+.event-status {
+    cursor: pointer;
+}
+
+body.light-mode .event-status:hover {
+    color: #10243d;
+    transition: 1s;
+}
+
+body:not(.light-mode) .event-status:hover {
+    color: #ffffff;
+    transition: 0.5s;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    10% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+    20% { transform: translate(3px, -2px) rotate(0.2deg); }
+    30% { transform: translate(-4px, 1px) rotate(-0.15deg); }
+    40% { transform: translate(4px, 2px) rotate(0.2deg); }
+    50% { transform: translate(-2px, -2px) rotate(-0.2deg); }
+    60% { transform: translate(3px, 1px) rotate(0.15deg); }
+    70% { transform: translate(-3px, -1px) rotate(-0.1deg); }
+    80% { transform: translate(2px, 2px) rotate(0.1deg); }
+    90% { transform: translate(-1px, -1px) rotate(0); }
+}
+
+body.shake {
+    animation: shake 1s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.shake {
+        animation: none;
+    }
+}

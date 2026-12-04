@@ -1,0 +1,20 @@
+/* QUIZ DU VOYAGE - à charger après quiz.css (réutilise ses classes) */
+.quiz-question {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 18px 0 22px;
+}
+
+.quiz-question .quiz-icon {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.quiz-explain {
+    font-size: 13px;
+    font-weight: normal;
+    opacity: 0.85;
+    margin-top: 6px;
+}
